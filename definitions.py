@@ -184,7 +184,7 @@ def crunch_wordlist():
     max_length=int(input(Fore.YELLOW + "Enter maximum length of the wordlist: "))
     charset=input(Fore.YELLOW + "Enter character set (e.g., abc123!@#): ")
     outputfile=input(Fore.YELLOW + "Enter output file name (e.g., wordlist.txt): ")
-    if not outputfile():
+    if not outputfile:
         outputfile="wordlist.txt"
     othercmd(f"crunch {min_length} {max_length} {charset} -o {outputfile}")
     
@@ -195,7 +195,7 @@ def cewl_wordlist():
     url=input(Fore.YELLOW + "Enter the URL to scrape words from: ")
     depth=int(input(Fore.YELLOW + "Enter the depth of the crawl (e.g., 2): "))
     outputfile=input(Fore.YELLOW + "Enter output file name (e.g., cewl_wordlist.txt): ")
-    if not outputfile():
+    if not outputfile:
         outputfile="wordlist.txt"
     othercmd(f"cewl -d {depth} -w {outputfile} {url}")
 
@@ -204,7 +204,7 @@ def theharvester_osint():
     target=input(Fore.YELLOW + "Enter the target domain or email")  
     sources=input(Fore.YELLOW + "Enter sources (e.g., google,bing,yahoo): ")
     filetosave=input(Fore.YELLOW + "Enter output file name (e.g., harvester_output.txt): ")
-    if not sources():
+    if not sources:
         sources="all"
     if not filetosave():
         othercmd(f"theHarvester -d {target} -b {sources}")

@@ -100,7 +100,11 @@ while True:
                 continue
             elif wirelesschoice == "5":
                 handshakefile = input(Fore.YELLOW + "\nEnter the path to the handshake file: ")
+                if not handshakefile:
+                    handshakefile="capture-01.cap"
                 wordlistfile = input(Fore.YELLOW + "\nEnter the path to the wordlist file: ")
+                if not wordlistfile:
+                    wordlistfile="wordlist.txt"
                 defs.crack_wpa(handshakefile, wordlistfile)
                 continue
             elif wirelesschoice == "6":
